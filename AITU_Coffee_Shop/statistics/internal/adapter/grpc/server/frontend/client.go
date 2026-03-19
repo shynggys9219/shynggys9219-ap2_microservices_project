@@ -44,7 +44,7 @@ func (c *Client) List(ctx context.Context, _ *svc.ListRequest) (*svc.ListRespons
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	pbClientsStatistic := make([]*base.Statistic, len(clientStats))
+	pbClientsStatistic := make([]*base.Statistic, 0, len(clientStats))
 	for i := range clientStats {
 		pbClientsStatistic = append(pbClientsStatistic, dto.FromClientToStatistic(clientStats[i]))
 	}
